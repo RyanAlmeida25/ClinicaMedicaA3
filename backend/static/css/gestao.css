@@ -1,0 +1,516 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e6fdff, #acfffb);
+    font-family: 'Montserrat', sans-serif;
+    color: #161616;
+}
+
+
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
+
+.painel-administrativo {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   MENU LATERAL
+======================================== */
+
+.menu-lateral {
+    width: 260px;
+    min-height: 100vh;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    background: rgba(255, 255, 255, 0.95);
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.05);
+    z-index: 100;
+}
+
+.logo {
+    margin-bottom: 55px;
+}
+
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.logo .span {
+    font-weight: 800;
+    color: #414ce9;
+}
+
+
+/* ========================================
+   NAVEGAÇÃO
+======================================== */
+
+.navegacao ul {
+    list-style: none;
+}
+
+.navegacao li {
+    margin-bottom: 12px;
+}
+
+.navegacao a {
+    display: block;
+    padding: 14px 16px;
+
+    color: #444;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.navegacao a:hover {
+    background: #e6fdff;
+    color: #414ce9;
+    transform: translateX(4px);
+}
+
+
+/* ========================================
+   BOTÃO SAIR
+======================================== */
+
+.menu-rodape {
+    margin-top: auto;
+}
+
+.botao-sair {
+    display: block;
+    width: 100%;
+    padding: 14px;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #d93030;
+    background: #fff0f0;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.botao-sair:hover {
+    background: #d93030;
+    color: white;
+}
+
+
+/* ========================================
+   CONTEÚDO PRINCIPAL
+======================================== */
+
+.conteudo-administrativo {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+
+    padding: 35px 45px;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.cabecalho-administrativo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+}
+
+.cabecalho-administrativo h1 {
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.cabecalho-administrativo p {
+    color: #686868;
+    font-size: 14px;
+}
+
+.informacoes-administrador {
+    padding: 12px 20px;
+
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #414ce9;
+}
+
+
+/* ========================================
+   SEÇÃO INICIAL
+======================================== */
+
+.secao-inicio {
+    padding: 35px;
+
+    background: linear-gradient(135deg, #414ce9, #57a1f7);
+    color: white;
+
+    border-radius: 15px;
+
+    margin-bottom: 35px;
+
+    box-shadow: 0 8px 20px rgba(65, 76, 233, 0.15);
+}
+
+.secao-inicio h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.secao-inicio p {
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+
+/* ========================================
+   SEÇÕES DE CADASTRO E LISTAGEM
+======================================== */
+
+.secao-cadastro,
+.secao-medicos {
+    padding: 35px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+
+    margin-bottom: 35px;
+}
+
+.titulo-secao {
+    margin-bottom: 28px;
+}
+
+.titulo-secao h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.titulo-secao p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   FORMULÁRIO DE CADASTRO
+======================================== */
+
+.grupo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.campo {
+    width: 100%;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 8px;
+
+    background: #fafafa;
+
+    outline: none;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: #333;
+
+    transition: all 0.2s ease;
+}
+
+.campo input::placeholder {
+    color: #999;
+}
+
+.campo input:focus,
+.campo select:focus {
+    background: white;
+    border: 2px solid #67dff0;
+
+    box-shadow: 0 0 10px rgba(103, 223, 240, 0.35);
+}
+
+
+/* ========================================
+   BOTÃO CADASTRAR
+======================================== */
+
+.botao-cadastrar {
+    width: 100%;
+    height: 50px;
+
+    margin-top: 30px;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    background: #414ce9;
+    color: white;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 12px rgba(65, 76, 233, 0.15);
+}
+
+.botao-cadastrar:hover {
+    background: #57a1f7;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(65, 76, 233, 0.2);
+}
+
+
+/* ========================================
+   TABELA DE MÉDICOS
+======================================== */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.tabela-container thead {
+    background: #f0faff;
+}
+
+.tabela-container th {
+    padding: 16px;
+
+    text-align: left;
+
+    color: #414ce9;
+    font-size: 12px;
+    font-weight: 700;
+
+    border-bottom: 2px solid #dceef5;
+}
+
+.tabela-container td {
+    padding: 17px 16px;
+
+    font-size: 13px;
+    color: #555;
+
+    border-bottom: 1px solid #eee;
+}
+
+.tabela-container tbody tr {
+    transition: background 0.2s ease;
+}
+
+.tabela-container tbody tr:hover {
+    background: #f5fcff;
+}
+
+.tabela-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ========================================
+   MENSAGENS DO DJANGO
+======================================== */
+
+.mensagens {
+    margin-bottom: 25px;
+}
+
+.mensagens p {
+    padding: 15px 18px;
+    margin-bottom: 10px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mensagens .success {
+    color: #176b37;
+    background: #e4f8eb;
+    border: 1px solid #b8e8c8;
+}
+
+.mensagens .error {
+    color: #a52222;
+    background: #fff0f0;
+    border: 1px solid #f5c1c1;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .menu-lateral {
+        width: 220px;
+    }
+
+    .conteudo-administrativo {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 30px 25px;
+    }
+
+    .grupo-campos {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .painel-administrativo {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        position: relative;
+
+        width: 100%;
+        min-height: auto;
+
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .navegacao ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .navegacao li {
+        margin-bottom: 0;
+    }
+
+    .navegacao a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .menu-rodape {
+        margin-top: 20px;
+    }
+
+    .conteudo-administrativo {
+        width: 100%;
+        margin-left: 0;
+        padding: 25px 15px;
+    }
+
+    .cabecalho-administrativo {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .cabecalho-administrativo h1 {
+        font-size: 22px;
+    }
+
+    .secao-inicio,
+    .secao-cadastro,
+    .secao-medicos {
+        padding: 22px;
+    }
+
+    .secao-inicio h2 {
+        font-size: 19px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 18px;
+    }
+
+}

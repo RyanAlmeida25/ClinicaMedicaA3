@@ -1,67 +1,75 @@
 
+/* ================================
+   CONFIGURAÇÕES GERAIS
+================================ */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-
 body {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 40px;
-    padding-bottom: 50px;
+
+    padding: 40px 15px 50px;
     min-height: 100vh;
 
-    background: linear-gradient(
-        135deg,
-        #e6fdff,
-        #acfffb
-    );
+    background: linear-gradient(135deg, #e6fdff, #acfffb);
 
     font-family: 'Montserrat', sans-serif;
 }
+
+
+/* ================================
+   CABEÇALHO
+================================ */
 
 header {
     position: fixed;
     top: 25px;
     left: 35px;
+    z-index: 10;
 }
 
 header .logo {
-    height: 100%;
     display: flex;
 }
 
 header .logo .span {
     font-weight: 800;
 }
+
 .logo a {
-    text-decoration: none; 
+    text-decoration: none;
     color: inherit;
 }
 
 
+/* ================================
+   CONTAINER
+================================ */
+
 .container {
     width: 500px;
+    max-width: 100%;
+
     padding: 30px 40px;
 
     color: #161616;
 
-    border: 2px solid rgb(255, 255, 255);
+    border: 2px solid #ffffff;
     border-radius: 10px;
+
     background-color: rgba(255, 255, 255, 0.945);
     backdrop-filter: blur(100px);
 
     box-shadow:
-        rgba(0, 0, 0, 0.25) 0px 54px 55px,
-        rgba(0, 0, 0, 0.12) 0px -12px 30px,
-        rgba(0, 0, 0, 0.12) 0px 4px 6px,
-        rgba(0, 0, 0, 0.17) 0px 12px 13px,
-        rgba(0, 0, 0, 0.09) 0px -3px 5px;
+        rgba(0, 0, 0, 0.15) 0px 20px 40px,
+        rgba(0, 0, 0, 0.08) 0px 4px 10px;
 }
-
 
 .container h1 {
     text-align: center;
@@ -70,21 +78,54 @@ header .logo .span {
 }
 
 
+/* ================================
+   MENSAGENS DE SUCESSO E ERRO
+================================ */
+
+.mensagem {
+    width: 100%;
+
+    padding: 14px 16px;
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.mensagem-erro {
+    color: #a32222;
+    background-color: #fff0f0;
+    border: 1px solid #ffcaca;
+}
+
+.mensagem-sucesso {
+    color: #176b3a;
+    background-color: #eafaf0;
+    border: 1px solid #bce9ca;
+}
+
+
+/* ================================
+   CAMPOS DO FORMULÁRIO
+================================ */
+
 .input {
     width: 100%;
     margin: 18px 0;
 }
 
-
 .input label {
     display: block;
-
     margin-bottom: 6px;
 
     font-size: 14px;
     font-weight: 600;
 }
-
 
 .input input,
 .input select {
@@ -97,18 +138,31 @@ header .logo .span {
     border-radius: 8px;
 
     background: transparent;
-
     outline: none;
 
     font-size: 15px;
     font-family: 'Montserrat', sans-serif;
-}
 
+    transition: 0.2s ease;
+}
 
 .input input::placeholder {
     color: #7e7e7e;
 }
 
+.input input:focus,
+.input select:focus {
+    background-color: white;
+
+    border: 2px solid #67dff0;
+
+    box-shadow: 0 0 10px rgba(103, 223, 240, 0.5);
+}
+
+
+/* ================================
+   LINHAS DO FORMULÁRIO
+================================ */
 
 .row {
     display: flex;
@@ -120,7 +174,11 @@ header .logo .span {
 }
 
 
-button {
+/* ================================
+   BOTÃO DE AGENDAMENTO
+================================ */
+
+#agendamentoConfirmar {
     width: 100%;
     height: 50px;
 
@@ -132,43 +190,148 @@ button {
     cursor: pointer;
 
     background-color: #414ce9;
+    color: #ffffff;
 
     font-size: 16px;
     font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
 
     transition: all 0.2s ease;
 
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-button:hover {
+#agendamentoConfirmar:hover {
     background-color: rgb(87, 161, 247);
-    transform: scale(1.05);
+    transform: translateY(-2px);
 }
 
-.input input:focus,
-.input select:focus {
 
-    background-color: white;
+/* ================================
+   MODAL
+================================ */
 
-    border: 2px solid #67dff0;
+#meuModal {
+    position: fixed;
 
-    box-shadow: 0 0 10px rgba(103, 223, 240, 0.5);
+    margin: auto;
+
+    width: 90%;
+    max-width: 430px;
+
+    padding: 30px;
+
+    border: none;
+    border-radius: 14px;
+
+    background-color: #ffffff;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+
+    font-family: 'Montserrat', sans-serif;
+
+    text-align: center;
+}
+
+#meuModal::backdrop {
+    background: rgba(10, 25, 40, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.modal-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background-color: #e6f8ed;
+    color: #249653;
+
+    font-size: 32px;
+}
+
+#meuModal h2 {
+    color: #263445;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+#meuModal p {
+    color: #6f7d8c;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+#btnFechar {
+    width: 100%;
+    max-width: 180px;
+
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: #414ce9;
+    color: #ffffff;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
 
     transition: 0.2s ease;
 }
 
+#btnFechar:hover {
+    background-color: #5767f5;
+    transform: translateY(-2px);
+}
+
+
+/* ================================
+   RESPONSIVIDADE
+================================ */
 
 @media (max-width: 600px) {
+
+    body {
+        padding-top: 100px;
+    }
+
+    header {
+        top: 20px;
+        left: 20px;
+    }
 
     .container {
         width: 95%;
         padding: 25px;
     }
 
+    .container h1 {
+        font-size: 26px;
+    }
+
     .row {
         flex-direction: column;
         gap: 0;
+    }
+
+    #meuModal {
+        padding: 25px 20px;
     }
 
 }

@@ -263,6 +263,11 @@ main {
     margin-bottom: 30px;
 }
 
+.hero-content button:hover{
+    transition: 0.5s ease;
+    background: linear-gradient(90deg, #9d71e4, #6d89cc);
+}
+
 .hero-btn {
     background: linear-gradient(90deg, #86a7f5, #b285fa);
     color: white;
