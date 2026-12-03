@@ -1,0 +1,187 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/consultas.css' %}?v={% now 'U' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+
+    <title>Minhas Consultas | Clínica</title>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Clínica</h2>
+            <span>Painel Médico</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="{% url 'home' %}">
+                        Início
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="{% url 'consultas' %}">
+                        Minhas Consultas
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}">
+                Sair da conta
+            </a>
+        </div>
+
+    </aside>
+
+
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+            <div>
+                <h1>Minhas Consultas</h1>
+                <p>Acompanhe seus atendimentos agendados.</p>
+            </div>
+
+            <div class="user-info">
+                <span>Bem-vindo(a),</span>
+
+                <strong>
+                    Dr(a). {{ request.user.get_full_name|default:request.user.username }}
+                </strong>
+            </div>
+
+        </header>
+
+
+
+        <section class="dashboard-summary">
+
+            <div class="summary-card">
+                <div>
+                    <span>Total de consultas</span>
+
+                    <h2>{{ consultas.count }}</h2>
+
+                    <p>Consultas vinculadas à sua conta</p>
+                </div>
+            </div>
+
+        </section>
+
+
+
+        <section class="appointments-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Consultas agendadas</h2>
+
+                    <p>
+                        Confira os pacientes que possuem
+                        consultas marcadas com você.
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% if consultas %}
+
+                <div class="appointments-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Data</th>
+                                <th>Horário</th>
+                                <th>Informações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for consulta in consultas %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            {{ consulta.paciente.nome }}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        {{ consulta.data_hora|date:"d/m/Y" }}
+                                    </td>
+
+                                    <td>
+                                        {{ consulta.data_hora|time:"H:i" }}
+                                    </td>
+
+                                    <td>
+                                        <span class="appointment-status">
+                                            Agendada
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <!-- NENHUMA CONSULTA -->
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <span>📅</span>
+                    </div>
+
+                    <h3>Nenhuma consulta encontrada</h3>
+
+                    <p>
+                        Você ainda não possui consultas agendadas.
+                        Quando um paciente marcar uma consulta,
+                        ela aparecerá nesta página.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

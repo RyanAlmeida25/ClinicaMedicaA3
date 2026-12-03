@@ -1,0 +1,267 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/gestao.css' %}?v={% now 'U' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <title>Gestão Administrativa | HealthONE</title>
+</head>
+
+<body>
+
+    <div class="painel-administrativo">
+
+        <aside class="menu-lateral">
+
+            <div class="logo">
+                <a href="{% url 'home' %}">
+                    <h1>Health<span class="span">ONE</span></h1>
+                </a>
+            </div>
+
+            <nav class="navegacao">
+                <ul>
+                    <li>
+                        <a href="#inicio">Início</a>
+                    </li>
+
+                    <li>
+                        <a href="#cadastrar-medico">Cadastrar médico</a>
+                    </li>
+
+                    <li>
+                        <a href="#medicos-cadastrados">Médicos cadastrados</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="menu-rodape">
+                <a href="{% url 'logout' %}" class="botao-sair">
+                    Sair da conta
+                </a>
+            </div>
+
+        </aside>
+
+
+
+        <main class="conteudo-administrativo">
+
+
+            <header class="cabecalho-administrativo">
+
+                <div>
+                    <h1>Painel administrativo</h1>
+                    <p>Gerencie os médicos e os acessos do HealthONE.</p>
+                </div>
+
+                <div class="informacoes-administrador">
+                    <span>Administrador</span>
+                </div>
+
+            </header>
+
+
+
+            <section id="inicio" class="secao-inicio">
+
+                <h2>Bem-vindo à gestão do HealthONE</h2>
+
+                <p>
+                    Utilize este painel para cadastrar médicos,
+                    gerenciar seus acessos e acompanhar os profissionais
+                    registrados no sistema.
+                </p>
+
+            </section>
+
+
+
+            <section id="cadastrar-medico" class="secao-cadastro">
+
+                <div class="titulo-secao">
+                    <h2>Cadastrar novo médico</h2>
+
+                    <p>
+                        Preencha os dados abaixo para registrar um médico
+                        e criar seu acesso ao sistema.
+                    </p>
+                </div>
+
+                <form method="POST" action="{% url 'cadastrar_medico' %}">
+
+                    {% csrf_token %}
+
+                    <div class="grupo-campos">
+
+                        <div class="campo">
+                            <label for="nome">Nome completo</label>
+
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                placeholder="Digite o nome completo"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="crm">CRM</label>
+
+                            <input
+                                type="text"
+                                id="crm"
+                                name="crm"
+                                placeholder="Digite o CRM"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="especialidade">Especialidade</label>
+
+                            <select
+                                id="especialidade"
+                                name="especialidade"
+                                required
+                            >
+                                <option value="" disabled selected>
+                                    Selecione uma especialidade
+                                </option>
+
+                                {% for especialidade in especialidades %}
+                                    <option value="{{ especialidade.id }}">
+                                        {{ especialidade.nome }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail de acesso</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="medico@email.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="senha">Senha de acesso</label>
+
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                placeholder="Crie uma senha"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo">
+                            <label for="confirmar_senha">Confirmar senha</label>
+
+                            <input
+                                type="password"
+                                id="confirmar_senha"
+                                name="confirmar_senha"
+                                placeholder="Digite a senha novamente"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="botao-cadastrar">
+                        Cadastrar médico
+                    </button>
+
+                </form>
+
+            </section>
+
+
+
+            <section id="medicos-cadastrados" class="secao-medicos">
+
+                <div class="titulo-secao">
+                    <h2>Médicos cadastrados</h2>
+
+                    <p>
+                        Consulte os profissionais registrados no sistema.
+                    </p>
+                </div>
+
+                <div class="tabela-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>CRM</th>
+                                <th>Especialidade</th>
+                                <th>E-mail</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for medico in medicos %}
+
+                                <tr>
+                                    <td>{{ medico.nome }}</td>
+                                    <td>{{ medico.crm }}</td>
+                                    <td>{{ medico.especialidade.nome }}</td>
+                                    <td>{{ medico.usuario.email }}</td>
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="4">
+                                        Nenhum médico cadastrado.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            {% if messages %}
+                <div class="mensagens">
+                    {% for message in messages %}
+                        <p class="{{ message.tags }}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+        </main>
+
+    </div>
+
+</body>
+</html>

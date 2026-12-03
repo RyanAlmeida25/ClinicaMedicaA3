@@ -1,18 +1,19 @@
+
 services:
   db:
     image: mysql:8.4
     restart: always
     environment:
-      MYSQL_DATABASE: clinic
-      MYSQL_USER: clinic
-      MYSQL_PASSWORD: clinic123
-      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot123"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -25,17 +26,25 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - SECRET_KEY=django-insecure-tudz-@f)2bczs9t%7tm!29$!uag3mgc0dknhcjl@)%e2%m_1ho
-      - DEBUG=True
-      - ALLOWED_HOSTS=*
-      - DB_NAME=clinic
-      - DB_USER=clinic
-      - DB_PASSWORD=clinic123
-      - DB_HOST=db
-      - DB_PORT=3306
+      SECRET_KEY: ${SECRET_KEY}
+      DEBUG: "${DEBUG:-True}"
+      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-*}"
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_HOST: db
+      DB_PORT: "3306"
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY}
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - default
+      - evolution-net
 
 volumes:
   mysql_data:
+
+networks:
+  evolution-net:
+    external: true

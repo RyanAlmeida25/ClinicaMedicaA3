@@ -3,3 +3,4 @@ djangorestframework
 mysqlclient
 python-decouple
 gunicorn
+requests

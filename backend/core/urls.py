@@ -21,6 +21,13 @@ from clinica import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
-    path('login', views.login, name='login'),
-    path('agendamento', views.agendamento, name='agendamento')
+    path('login/', views.login, name='login'),
+    path('agendamento/', views.agendamento, name='agendamento'),
+
+    path("consultas/", views.consultas, name="consultas"),
+    path("gestao/", views.gestao, name="gestao"),
+    path("logout/", views.logout, name="logout"),
+    path("cadastrar-medico/", views.cadastrar_medico, name="cadastrar_medico"),
+
+    path("webhook/evolution/", views.webhook_evolution, name="webhook_evolution")
 ]
